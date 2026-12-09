@@ -1,0 +1,200 @@
+{
+  "entities": {
+    "PublishedEscapeRoom": {
+      "title": "PublishedEscapeRoom",
+      "description": "Public student-safe Escape Room configuration with SHA-256 hashed answer verification.",
+      "type": "object",
+      "properties": {
+        "schoolName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of the school."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Title of the Escape Room."
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 180,
+          "description": "Subtitle describing subjects and orientation context."
+        },
+        "sequentialProgression": {
+          "type": "boolean",
+          "description": "Whether students must solve each room before advancing."
+        },
+        "showTimer": {
+          "type": "boolean",
+          "description": "Whether the mission timer is visible to students."
+        },
+        "musicEnabledByDefault": {
+          "type": "boolean",
+          "description": "Whether background music is enabled for students."
+        },
+        "victoryMessage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800,
+          "description": "Congratulatory message shown when opening the 3-digit chest."
+        },
+        "padlockHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Salted SHA-256 digest of the 3-digit chest padlock code."
+        },
+        "slides": {
+          "type": "array",
+          "description": "Bounded list (1 to 30) of Escape Room slides with public metadata and hashed question verification."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the teacher who published this room configuration."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": [
+        "schoolName",
+        "title",
+        "subtitle",
+        "sequentialProgression",
+        "showTimer",
+        "musicEnabledByDefault",
+        "victoryMessage",
+        "padlockHash",
+        "slides",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TeacherEscapeRoom": {
+      "title": "TeacherEscapeRoom",
+      "description": "Full editable Escape Room configuration accessible exclusively to authenticated teacher admins.",
+      "type": "object",
+      "properties": {
+        "schoolName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "padlockCode": {
+          "type": "array",
+          "description": "3-element string array of single digits for the padlock combination."
+        },
+        "sequentialProgression": {
+          "type": "boolean"
+        },
+        "showTimer": {
+          "type": "boolean"
+        },
+        "musicEnabledByDefault": {
+          "type": "boolean"
+        },
+        "victoryMessage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "slides": {
+          "type": "array",
+          "description": "Bounded list (1 to 30) of full editable slides including answers and explanations."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "schoolName",
+        "title",
+        "subtitle",
+        "padlockCode",
+        "sequentialProgression",
+        "showTimer",
+        "musicEnabledByDefault",
+        "victoryMessage",
+        "slides",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Optional Firestore document marking additional teacher admin UIDs.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["teacher_admin"]
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["role", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/published_rooms/{roomId}": {
+      "schema": {
+        "$ref": "#/entities/PublishedEscapeRoom"
+      },
+      "description": "Student-readable Escape Room configurations (active and versioned snapshot documents) without plaintext answers."
+    },
+    "/teacher_configs/{configId}": {
+      "schema": {
+        "$ref": "#/entities/TeacherEscapeRoom"
+      },
+      "description": "Private full editable Escape Room configurations restricted strictly to verified teacher admins."
+    },
+    "/admins/{userId}": {
+      "schema": {
+        "$ref": "#/entities/AdminRole"
+      },
+      "description": "Teacher admin allowlist keyed by Firebase Auth UID."
+    }
+  }
+}

@@ -1,0 +1,187 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'ladiana.gianluca@devitidemarco.edu.it'
+      );
+    }
+
+    function isValidPublishedRoom(data) {
+      return data.keys().hasAll([
+          'schoolName',
+          'title',
+          'subtitle',
+          'sequentialProgression',
+          'showTimer',
+          'musicEnabledByDefault',
+          'victoryMessage',
+          'padlockHash',
+          'slides',
+          'ownerId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'schoolName',
+          'title',
+          'subtitle',
+          'sequentialProgression',
+          'showTimer',
+          'musicEnabledByDefault',
+          'victoryMessage',
+          'padlockHash',
+          'slides',
+          'ownerId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.schoolName is string && data.schoolName.size() >= 1 && data.schoolName.size() <= 120
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.subtitle is string && data.subtitle.size() <= 180
+        && data.sequentialProgression is bool
+        && data.showTimer is bool
+        && data.musicEnabledByDefault is bool
+        && data.victoryMessage is string && data.victoryMessage.size() >= 1 && data.victoryMessage.size() <= 800
+        && data.padlockHash is string && data.padlockHash.size() == 64 && data.padlockHash.matches('^[0-9a-f]{64}$')
+        && data.slides is list && data.slides.size() >= 1 && data.slides.size() <= 30 && data.slides[0] is map
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTeacherConfig(data) {
+      return data.keys().hasAll([
+          'schoolName',
+          'title',
+          'subtitle',
+          'padlockCode',
+          'sequentialProgression',
+          'showTimer',
+          'musicEnabledByDefault',
+          'victoryMessage',
+          'slides',
+          'ownerId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'schoolName',
+          'title',
+          'subtitle',
+          'padlockCode',
+          'sequentialProgression',
+          'showTimer',
+          'musicEnabledByDefault',
+          'victoryMessage',
+          'slides',
+          'ownerId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.schoolName is string && data.schoolName.size() >= 1 && data.schoolName.size() <= 120
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.subtitle is string && data.subtitle.size() <= 180
+        && data.padlockCode is list && data.padlockCode.size() == 3 && data.padlockCode[0] is string
+        && data.sequentialProgression is bool
+        && data.showTimer is bool
+        && data.musicEnabledByDefault is bool
+        && data.victoryMessage is string && data.victoryMessage.size() >= 1 && data.victoryMessage.size() <= 800
+        && data.slides is list && data.slides.size() >= 1 && data.slides.size() <= 30 && data.slides[0] is map
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /published_rooms/{roomId} {
+      allow get: if isValidId(roomId);
+      allow list: if false;
+      allow create: if isAdmin()
+        && isValidId(roomId)
+        && isValidPublishedRoom(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(roomId)
+        && isValidPublishedRoom(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'schoolName',
+          'title',
+          'subtitle',
+          'sequentialProgression',
+          'showTimer',
+          'musicEnabledByDefault',
+          'victoryMessage',
+          'padlockHash',
+          'slides',
+          'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(roomId);
+    }
+
+    match /teacher_configs/{configId} {
+      allow get: if isAdmin() && isValidId(configId);
+      allow list: if false;
+      allow create: if isAdmin()
+        && isValidId(configId)
+        && isValidTeacherConfig(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(configId)
+        && isValidTeacherConfig(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'schoolName',
+          'title',
+          'subtitle',
+          'padlockCode',
+          'sequentialProgression',
+          'showTimer',
+          'musicEnabledByDefault',
+          'victoryMessage',
+          'slides',
+          'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(configId);
+    }
+
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list, create, update, delete: if false;
+    }
+  }
+}

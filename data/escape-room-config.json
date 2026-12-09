@@ -1,0 +1,713 @@
+{
+  "schoolName": "ITET De Viti De Marco",
+  "title": "La Camera dei Segreti dell’ITET De Viti De Marco",
+  "subtitle": "Orientamento in ingresso · Compresenza di Italiano e Informatica",
+  "padlockCode": [
+    "7",
+    "3",
+    "4"
+  ],
+  "sequentialProgression": true,
+  "showTimer": true,
+  "musicEnabledByDefault": false,
+  "victoryMessage": "Avete dimostrato che le parole della letteratura e la logica dell’informatica formano insieme la magia più potente! Benvenuti all’ITET De Viti De Marco: siete pronti per il vostro nuovo percorso alle scuole superiori.",
+  "slides": [
+    {
+      "id": "slide-1",
+      "order": 1,
+      "title": "Lo Scrigno d’Oro di Hogwarts",
+      "subtitle": "Atrio della Sfida · Orientamento ITET",
+      "subject": "Introduzione",
+      "slideType": "intro",
+      "backgroundUrl": "/src/assets/images/regenerated_image_1796821716925.jpg",
+      "narrative": "Benvenuti, giovani maghi e futuri studenti! Un antico forziere custodisce il segreto dell’ITET De Viti De Marco. Per aprirlo vi servirà una combinazione di 3 cifre nascosta tra le pagine dei libri di Harry Potter e nei circuiti del laboratorio di Informatica. Esplorate ogni stanza, passate il mouse sugli oggetti luminosi per scoprire gli indizi e cliccateli per superare le prove!",
+      "hotspots": [
+        {
+          "id": "hs-1-1",
+          "label": "Il Lucchetto dello Scrigno",
+          "x": 50,
+          "y": 12,
+          "icon": "lock",
+          "hoverHint": "Questo antico lucchetto si apre solo con 3 numeri segreti.",
+          "clickContent": "Durante l’avventura incontrerete 12 ambienti. Tre prove speciali (nella Biblioteca Gotica, nella Scacchiera dei Maghi e nella Stanza delle Pozioni) vi consegneranno ciascuna una delle 3 cifre finali!",
+          "opensChallenge": false
+        },
+        {
+          "id": "hs-1-2",
+          "label": "Terminali del Laboratorio",
+          "x": 14,
+          "y": 62,
+          "icon": "cpu",
+          "hoverHint": "Codice binario e logica digitale si fondono con la magia.",
+          "clickContent": "All’ITET De Viti De Marco l’Informatica dialoga ogni giorno con l’Italiano: imparerete a leggere un testo in profondità e a tradurre le idee in algoritmi e codice.",
+          "opensChallenge": false
+        },
+        {
+          "id": "hs-1-3",
+          "label": "Sigillo della Missione",
+          "x": 68,
+          "y": 78,
+          "icon": "sparkles",
+          "hoverHint": "Passa il mouse sugli oggetti attivi di ogni sala per ricevere aiuti!",
+          "clickContent": "Suggerimento da esploratore: in ogni stanza controllate sempre gli oggetti segnalati prima di rispondere all’enigma. Alcuni custodiscono trucchi preziosi!",
+          "opensChallenge": false
+        }
+      ]
+    },
+    {
+      "id": "slide-2",
+      "order": 2,
+      "title": "Il Laboratorio di Informatica Magica",
+      "subtitle": "Stanza 2 · Decodifica del Primo Messaggio",
+      "subject": "Informatica",
+      "slideType": "challenge",
+      "backgroundUrl": "/assets/aistudio/f7861628-173b-449c-acb3-957166e53d4e_afd01161.png",
+      "narrative": "Varcata la soglia, vi ritrovate nell’aula di Informatica dell’ITET De Viti De Marco trasformata da un incantesimo di Corvonero. Sullo schermo del PC n. 1 lampeggia una stringa binaria lasciata da Hermione per i babbani curiosi: decifratela per sbloccare la porta verso la Sala Grande.",
+      "hotspots": [
+        {
+          "id": "hs-2-1",
+          "label": "Postazione PC n. 1",
+          "x": 82,
+          "y": 51,
+          "icon": "cpu",
+          "hoverHint": "Clicca qui per leggere il codice binario sullo schermo!",
+          "clickContent": "Sullo schermo compare il numero binario: 0100. Ricorda i pesi delle posizioni da destra verso sinistra: 1, 2, 4, 8!",
+          "opensChallenge": true
+        },
+        {
+          "id": "hs-2-2",
+          "label": "Cerchio Astrale sul Pavimento",
+          "x": 34,
+          "y": 86,
+          "icon": "sparkles",
+          "hoverHint": "Indizio binario: ogni cifra 0 o 1 si chiama bit.",
+          "clickContent": "Come si legge 0000 in base 10? 0. E 0001? E' il numero 1.\n0010 corrisponde al 2, 0011 è il 3, 0100 è il 4, 0101 è il 5, etc...\n1000 corrisponde al numero 8 fino a 1111 che è il 15.\nQuindi con 4 bit possiamo scrivere 16 numeri: dallo 0 al 15. La regola è 2⁴=16 è più in generale con  n bit possiamo scrivere 2ⁿ valori.",
+          "opensChallenge": false
+        },
+        {
+          "id": "hs-2-3",
+          "label": "Stendardo di Corvonero",
+          "x": 13,
+          "y": 61,
+          "icon": "scroll",
+          "hoverHint": "Le Case di Hogwarts corrispondono al risultato decimale.",
+          "clickContent": "Nel mondo dell’Informatica i computer parlano solo con 0 e 1 (sistema binario). In italiano invece usiamo parole ricche di significato: in questo laboratorio li uniremo entrambi!",
+          "opensChallenge": false
+        },
+        {
+          "id": "hs-1796666286395",
+          "label": "Vetrata gotica Hogwarts",
+          "x": 73,
+          "y": 17,
+          "icon": "search",
+          "hoverHint": "Conta i punti",
+          "clickContent": "Per tornare al numero normale partendo dal binario , si usa il  \"gioco del conteggio dei punti\". Ogni posizione da destra a sinistra vale il doppio della precedente (1, 2, 4, 8), e tu sommi solo i valori dove c'è un 1 (l'interruttore acceso).\nValore della casella:              \t        8\t               4\t                     2\t                  1\nIl tuo numero binario:              \t    0\t                1\t                    0\t                 0\nInterruttore:\t                              Spento\t      Acceso\t      Spento\t      Spento",
+          "opensChallenge": false
+        }
+      ],
+      "question": {
+        "format": "multiple_choice",
+        "prompt": "Sul monitor del PC n. 1 appare la sequenza binaria 0100. A quale numero decimale corrisponde, che indica anche quante sono le Case di Hogwarts nei libri di J.K. Rowling?",
+        "extraHint": "In binario a 4 bit i valori delle posizioni sono: 8 · 4 · 2 · 1. Con 0100 è acceso solo il bit da 4!",
+        "options": [
+          "2 Case",
+          "3 Case",
+          "4 Case",
+          "8 Case"
+        ],
+        "correctOptionIndex": 2,
+        "acceptedAnswers": "",
+        "explanation": "Esatto! In codice binario 0100 equivale a (0×8) + (1×4) + (0×2) + (0×1) = 4, proprio come le 4 Case di Hogwarts: Grifondoro, Tassorosso, Corvonero e Serpeverde.",
+        "rewardDigitSlot": null
+      }
+    },
+    {
+      "id": "slide-3",
+      "order": 3,
+      "title": "La Sala Grande e il Banchetto delle Parole",
+      "subtitle": "Stanza 3 · Letture dal Primo Libro",
+      "subject": "Italiano",
+      "slideType": "challenge",
+      "backgroundUrl": "/assets/aistudio/HP-oxford-salagrande_f6117761.jpg",
+      "narrative": "Siete nella Sala Grande! Tra i lunghi tavoli di legno e i ritratti antichi, le lampade si accendono una dopo l’altra. Per proseguire dovete ricordare con precisione la lettera che cambiò per sempre la vita di Harry Potter nel primo romanzo.",
+      "hotspots": [
+        {
+          "id": "hs-3-1",
+          "label": "Tavolo di Grifondoro",
+          "x": 49,
+          "y": 94,
+          "icon": "book",
+          "hoverHint": "Ricordi dove viveva Harry prima di scoprire di essere un mago?",
+          "clickContent": "Nel primo libro (\"Harry Potter e la Pietra Filosofale\"), gli zii Dursley gli avevano destinato un posto davvero angusto sotto le scale di Privet Drive.",
+          "opensChallenge": false
+        },
+        {
+          "id": "hs-3-2",
+          "label": "Vetrata di Fondo",
+          "x": 50,
+          "y": 42,
+          "icon": "search",
+          "hoverHint": "L’indirizzo sulla busta scritta con inchiostro verde smeraldo.",
+          "clickContent": "Sulla pergamena era scritto: \"Signor H. Potter, Ripostiglio sotto le scale, 4 Privet Drive...\". Clicca per rispondere alla prova!",
+          "opensChallenge": true
+        },
+        {
+          "id": "hs-3-3",
+          "label": "Ritratti Laterali",
+          "x": 11,
+          "y": 57,
+          "icon": "scroll",
+          "hoverHint": "Attenzione al lessico: si tratta di una specifica parola italiana!",
+          "clickContent": "In italiano chiamiamo \"ripostiglio\" (o sottoscala) lo spazio ricavato sotto una rampa di scale.",
+          "opensChallenge": false
+        }
+      ],
+      "question": {
+        "format": "multiple_choice",
+        "prompt": "Nel libro \"Harry Potter e la Pietra Filosofale\", quale indirizzo compare esattamente sulla prima lettera inviata da Hogwarts al giovane Harry?",
+        "extraHint": "Non era una camera da letto vera e propria, ma un piccolo spazio sotto la scala di casa Dursley.",
+        "options": [
+          "La soffitta polverosa, 12 Grimmauld Place",
+          "Il ripostiglio sotto le scale, 4 Privet Drive",
+          "La stanza degli ospiti, 7 Privet Drive",
+          "La torre nord, 9 Diagon Alley"
+        ],
+        "correctOptionIndex": 1,
+        "acceptedAnswers": "",
+        "explanation": "Perfetto! L’indirizzo preciso è \"Il ripostiglio sotto le scale, 4 Privet Drive, Little Whinging, Surrey\". Un dettaglio letterario che fa subito capire quanto i Dursley trascurassero Harry.",
+        "rewardDigitSlot": null
+      }
+    },
+    {
+      "id": "slide-4",
+      "order": 4,
+      "title": "La Sala Comune e il Binario 9¾",
+      "subtitle": "Stanza 4 · Il Viaggio e i Nomi Parlanti",
+      "subject": "Compresenza",
+      "slideType": "challenge",
+      "backgroundUrl": "/assets/aistudio/harry_potter_2_fc7583f3.jpeg",
+      "narrative": "Il calore del camino illumina lo stemma di Grifondoro. Sul tavolo giace un libro aperto accanto a un boccale di Burrobirra, mentre sui bauli un gufo bianco osserva l’insegna del Binario 9¾. Qui l’Italiano svela l’origine del nome della fedele compagna piumata di Harry.",
+      "hotspots": [
+        {
+          "id": "hs-4-1",
+          "label": "Il Gufo sui Bauli",
+          "x": 77,
+          "y": 84,
+          "icon": "sparkles",
+          "hoverHint": "La civetta delle nevi regalata da Hagrid a Diagon Alley.",
+          "clickContent": "Il suo nome in italiano è Edvige (Hedwig in inglese). È un \"nome parlante\" scelto da J.K. Rowling leggendo un libro sui santi medievali! Clicca per affrontare l’enigma.",
+          "opensChallenge": true
+        },
+        {
+          "id": "hs-4-2",
+          "label": "Insegna Hogwarts Express 9¾",
+          "x": 78,
+          "y": 45,
+          "icon": "search",
+          "hoverHint": "Un binario frazionario tra il 9 e il 10 alla stazione di King’s Cross.",
+          "clickContent": "In informatica i numeri con la virgola o le frazioni (come 9,75 = 9 + 3/4) si rappresentano come numeri in virgola mobile (\"float\").",
+          "opensChallenge": false
+        },
+        {
+          "id": "hs-4-3",
+          "label": "Libro sul Tavolino",
+          "x": 41,
+          "y": 84,
+          "icon": "book",
+          "hoverHint": "Indizio ortografico: scrivi il nome italiano con l’iniziale maiuscola.",
+          "clickContent": "Ricorda: i nomi propri di persona o animale vogliono sempre la lettera maiuscola iniziale! Inizia per E...",
+          "opensChallenge": false
+        }
+      ],
+      "question": {
+        "format": "riddle",
+        "prompt": "Enigma letterario: «Sono bianca come la neve, porto lettere senza usare email né fibra ottica, e fui il primo regalo di compleanno che Hagrid fece a Harry per i suoi undici anni». Come mi chiamo nei libri italiani di Harry Potter? (Scrivi una sola parola)",
+        "extraHint": "Inizia con la lettera E... ed è una civetta delle nevi!",
+        "options": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "correctOptionIndex": 0,
+        "acceptedAnswers": "Edvige, edvige",
+        "explanation": "Bravissimi! È proprio Edvige, la fedelissima civetta delle nevi. Nel linguaggio della scuola e dell’informatica, una volta la posta viaggiava su carta (o via gufo!), oggi viaggia in pacchetti di dati.",
+        "rewardDigitSlot": null
+      }
+    },
+    {
+      "id": "slide-5",
+      "order": 5,
+      "title": "L’Ufficio del Cappello Parlante",
+      "subtitle": "Stanza 5 · Analisi del Testo e Condizioni Logiche",
+      "subject": "Compresenza",
+      "slideType": "challenge",
+      "backgroundUrl": "/assets/aistudio/GM2HA9hUamnLNVwJMIfX2mbyI3EVGQy2R3MQvNDldffXpdeF-J6xDJIWXJ3qXIZDImttHdXK5IgbA7k5XAvol9XGIGvcFeTBmjhDcqjvCqpSCgTH_FLVDoPjNNeGmkmVvgqEJ-NywVP4wt0OjmbZCbxi5OGXC3B3ZqubUCEN_wHDSFzfNEt_EiVuAIXbOmjU_9e900f19.jpeg",
+      "narrative": "Sulla scrivania di legno intagliato riposa il vecchio Cappello Parlante, mentre alla parete è appeso il manifesto di un ricercato di Azkaban. Come fa il Cappello a scegliere la Casa giusta? Usando una serie di regole \"SE... ALTRIMENTI...\" — proprio come un algoritmo informatico!",
+      "hotspots": [
+        {
+          "id": "hs-5-1",
+          "label": "Il Cappello Parlante",
+          "x": 6,
+          "y": 37,
+          "icon": "wand",
+          "hoverHint": "Osserva il cuore dello studente e applica una selezione logica!",
+          "clickContent": "Il Cappello Parlante ragiona per strutture condizionali (IF / ELSE): \"SE ha coraggio -> Grifondoro; ALTRIMENTI SE ama lo studio -> Corvonero\". Clicca per aprire la prova!",
+          "opensChallenge": true
+        },
+        {
+          "id": "hs-5-2",
+          "label": "Manifesto \"Have You Seen This Wizard?\"",
+          "x": 83,
+          "y": 25,
+          "icon": "scroll",
+          "hoverHint": "Il prigioniero evaso nel terzo libro: Sirius Black.",
+          "clickContent": "Il manifesto ricorda il terzo romanzo (\"Harry Potter e il Prigioniero di Azkaban\"). Anche nei testi gialli o d’avventura, gli indizi visivi guidano il lettore.",
+          "opensChallenge": false
+        },
+        {
+          "id": "hs-5-3",
+          "label": "Libro Aperto sul Banco",
+          "x": 26,
+          "y": 43,
+          "icon": "book",
+          "hoverHint": "Attenzione alla figura retorica o alla struttura della frase!",
+          "clickContent": "In informatica la struttura \"SE [condizione] ALLORA [azione] ALTRIMENTI [altra azione]\" si chiama istruzione condizionale (o selezione).",
+          "opensChallenge": false
+        }
+      ],
+      "question": {
+        "format": "multiple_choice",
+        "prompt": "Leggi questo frammento di codice del Cappello Parlante:\n\nSE (coraggio == VERO E lealtà == VERO) ALLORA Casa = \"Grifondoro\"\nALTRIMENTI SE (ingegno == VERO) ALLORA Casa = \"Corvonero\"\nALTRIMENTI Casa = \"Tassorosso\"\n\nSe uno studente ha coraggio = FALSO, lealtà = VERO, ingegno = VERO, in quale Casa verrà smistato?",
+        "extraHint": "Ricorda: con l’operatore logico E (AND), entrambe le condizioni devono essere VERE per entrare in Grifondoro!",
+        "options": [
+          "Grifondoro",
+          "Corvonero",
+          "Tassorosso",
+          "Serpeverde"
+        ],
+        "correctOptionIndex": 1,
+        "acceptedAnswers": "",
+        "explanation": "Ottimo ragionamento! Poiché \"coraggio\" è FALSO, la prima condizione con l’operatore E non è soddisfatta; l’algoritmo passa ad ALTRIMENTI SE (ingegno == VERO), che è vero, e assegna Corvonero!",
+        "rewardDigitSlot": null
+      }
+    },
+    {
+      "id": "slide-6",
+      "order": 6,
+      "title": "La Biblioteca Segreta & Macchina da Scrivere",
+      "subtitle": "Stanza 6 · Ricerca della 1ª Cifra Segreta",
+      "subject": "Italiano",
+      "slideType": "challenge",
+      "backgroundUrl": "/assets/aistudio/MSPIX46Bp4QE8bEUVHmV1wYkABFov56nnlZcEqCN5nd4Y1vk97M90TF1sXpBG7J2ByN6XF74B01Fx7dQOU6haYW51DzOIcDzIMnZUv02l5Pz-CG_A29DTWqrqFGL4mtauzwUUBOThEpu7Xhb-ak6nVwl7H6555p3HEadUT3VMi4L7jPc1B7rMH46iFZGmQEh_adfa370f.jpeg",
+      "narrative": "Nella silenziosa biblioteca gotica le candele illuminano antichi volumi e una vecchia macchina da scrivere babbana. Qui è custodita la PRIMA CIFRA del lucchetto finale: per ottenerla dovete conoscere l’intera saga letteraria di Harry Potter.",
+      "hotspots": [
+        {
+          "id": "hs-6-1",
+          "label": "Libro Aperto con Piuma d’Oca",
+          "x": 82,
+          "y": 91,
+          "icon": "book",
+          "hoverHint": "Dalla piuma d’oca alla tastiera: la storia di come scriviamo i libri.",
+          "clickContent": "Ogni anno scolastico a Hogwarts corrisponde a un romanzo principale della saga scritta da J.K. Rowling. Clicca per conquistare la 1ª cifra!",
+          "opensChallenge": true
+        },
+        {
+          "id": "hs-6-2",
+          "label": "Macchina da Scrivere sul Fondo",
+          "x": 78,
+          "y": 54,
+          "icon": "cpu",
+          "hoverHint": "L’antenata meccanica della tastiera QWERTY del computer!",
+          "clickContent": "Sapevi che la disposizione dei tasti QWERTY sulle nostre tastiere informatiche deriva proprio dalle macchine da scrivere ottocentesche?",
+          "opensChallenge": false
+        },
+        {
+          "id": "hs-6-3",
+          "label": "Pila di Tomi Antichi",
+          "x": 49,
+          "y": 69,
+          "icon": "key",
+          "hoverHint": "Indizio per la 1ª Cifra: conta quanti anni dura il percorso completo a Hogwarts!",
+          "clickContent": "Primo anno: Pietra Filosofale. Secondo: Camera dei Segreti. Terzo: Prigioniero di Azkaban... fino ai Doni della Morte. Quanti libri sono in totale?",
+          "opensChallenge": false
+        }
+      ],
+      "question": {
+        "format": "riddle",
+        "prompt": "Prima Chiave Numerica: «Nella saga letteraria di Harry Potter, questo è considerato il numero magico per eccellenza: corrisponde agli anni di scuola a Hogwarts, ai giocatori di una squadra di Quidditch, al numero degli Horcrux e al numero totale dei libri principali della saga». Scrivi la cifra!",
+        "extraHint": "Scrivi solo il numero (una cifra da 1 a 9): 1, 2, 3, 4, 5, 6, ...?",
+        "options": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "correctOptionIndex": 0,
+        "acceptedAnswers": "7, sette",
+        "explanation": "Fantastico! Il numero è 7: sette anni a Hogwarts e sette romanzi indimenticabili. Avete appena sbloccato la 1ª CIFRA del lucchetto finale!",
+        "rewardDigitSlot": 1
+      }
+    },
+    {
+      "id": "slide-7",
+      "order": 7,
+      "title": "Il Corridoio del Terzo Piano con Fuffi",
+      "subtitle": "Stanza 7 · Verso i Sotterranei della Pietra",
+      "subject": "Italiano",
+      "slideType": "challenge",
+      "backgroundUrl": "/assets/aistudio/Gemini_Generated_Image_7ul0n57ul0n57ul0_38d1f6e0.jpeg",
+      "narrative": "Un ringhio profondo riecheggia nel corridoio proibito: Fuffi, il gigantesco cane a tre teste, sorveglia la botola runica sul pavimento. Per non farvi scoprire e calarvi sotto la botola dovete ricordare il punto debole rivelato involontariamente da Hagrid.",
+      "hotspots": [
+        {
+          "id": "hs-7-1",
+          "label": "Le Tre Teste di Fuffi",
+          "x": 50,
+          "y": 36,
+          "icon": "search",
+          "hoverHint": "Come si calma un mastino gigante a tre teste?",
+          "clickContent": "Non servono incantesimi d’attacco: nel libro Harry suona un flauto di legno intagliato da Hagrid e Fuffi cade subito in un sonno profondo! Clicca per risolvere la prova.",
+          "opensChallenge": true
+        },
+        {
+          "id": "hs-7-2",
+          "label": "Botola Runica Luminosa",
+          "x": 50,
+          "y": 80,
+          "icon": "lock",
+          "hoverHint": "Sotto questa botola si trovano tutte le protezioni della Pietra Filosofale.",
+          "clickContent": "Ogni professore di Hogwarts ha preparato una prova diversa sotto questa botola: la professoressa Sprite, Vitious, McGranitt, Piton e Silente.",
+          "opensChallenge": false
+        },
+        {
+          "id": "hs-7-3",
+          "label": "Torcia di Pietra",
+          "x": 19,
+          "y": 38,
+          "icon": "sparkles",
+          "hoverHint": "Riferimento mitologico: Fuffi ricorda Cerbero della mitologia greca!",
+          "clickContent": "Anche nell’Italiano e nella Mitologia troviamo mostri simili: Orfeo addormentò Cerbero proprio con il suono della sua lira.",
+          "opensChallenge": false
+        }
+      ],
+      "question": {
+        "format": "multiple_choice",
+        "prompt": "Qual è l’unico modo, descritto nel primo romanzo, per far addormentare Fuffi e riuscire ad aprire la botola sotto le sue zampe?",
+        "extraHint": "Pensa sia a ciò che usa Harry (il flauto di Hagrid) sia al mito greco di Orfeo e Cerbero.",
+        "options": [
+          "Lanciare un incantesimo di fuoco con la bacchetta",
+          "Suonare della musica dolce davanti a lui",
+          "Offrirgli una pozione soporifera rossa",
+          "Pronunciare la parola d’ordine \"Alohomora\""
+        ],
+        "correctOptionIndex": 1,
+        "acceptedAnswers": "",
+        "explanation": "Esatto! Basta un po’ di musica perché Fuffi chiuda subito gli occhi. Proprio come nella mitologia classica con Cerbero, la letteratura di Harry Potter riprende antiche tradizioni culturali!",
+        "rewardDigitSlot": null
+      }
+    },
+    {
+      "id": "slide-8",
+      "order": 8,
+      "title": "Il Tranello del Diavolo",
+      "subtitle": "Stanza 8 · Comprensione del Testo & Logica",
+      "subject": "Compresenza",
+      "slideType": "challenge",
+      "backgroundUrl": "/assets/aistudio/Gemini_Generated_Image_7ul0n57ul0n57ul0__1__5b3e3570.jpeg",
+      "narrative": "Caduti nella botola, vi ritrovate avvolti dai tentacoli scuri e striscianti del Tranello del Diavolo! Più vi agitate e più la pianta vi stringe. Solo ricordando le parole della professoressa Sprite — e trasformandole nel comando giusto — riuscirete a liberarvi.",
+      "hotspots": [
+        {
+          "id": "hs-8-1",
+          "label": "Fiamme Blu Magiche",
+          "x": 95,
+          "y": 46,
+          "icon": "wand",
+          "hoverHint": "Il Tranello del Diavolo ama il buio e l’umidità, ma odia la luce e il calore!",
+          "clickContent": "Hermione si ricorda della lezione di Erbologia: per far ritirare i tentacoli bisogna evocare luce e calore. Clicca per affrontare la prova!",
+          "opensChallenge": true
+        },
+        {
+          "id": "hs-8-2",
+          "label": "Pergamena sulla Roccia",
+          "x": 69,
+          "y": 80,
+          "icon": "scroll",
+          "hoverHint": "Indizio di Latino e Italiano: \"Lumen\" significa luce!",
+          "clickContent": "Molti incantesimi nei libri di Harry Potter derivano dal latino: studiare l’etimologia delle parole italiane ci permette di capirli al volo!",
+          "opensChallenge": false
+        },
+        {
+          "id": "hs-8-3",
+          "label": "Mantello e Bacchetta a Terra",
+          "x": 32,
+          "y": 80,
+          "icon": "sparkles",
+          "hoverHint": "Calma! Rilassarsi rallenta la stretta, la luce libera dal pericolo.",
+          "clickContent": "Un piccolo segreto: \"Lumos\" crea luce dalla punta della bacchetta, mentre \"Lumos Solem\" libera un raggio di sole accecante!",
+          "opensChallenge": false
+        }
+      ],
+      "question": {
+        "format": "multiple_choice",
+        "prompt": "Quale incantesimo (derivato dal latino e legato alla luce e al calore) permette di mettere in fuga il Tranello del Diavolo quando si rimane intrappolati?",
+        "extraHint": "Cerca il termine legato alla parola italiana \"lume / luminoso\" e al Sole.",
+        "options": [
+          "Expelliarmus (disarma l’avversario)",
+          "Wingardium Leviosa (fa levitare gli oggetti)",
+          "Lumos Solem (sprigiona luce e calore solare)",
+          "Expecto Patronum (scaccia i Dissennatori)"
+        ],
+        "correctOptionIndex": 2,
+        "acceptedAnswers": "",
+        "explanation": "Ottimo! \"Lumos Solem\" (dal latino lumen = luce e sol = sole) genera una potente luce calda che costringe il Tranello del Diavolo a ritrarsi subito.",
+        "rewardDigitSlot": null
+      }
+    },
+    {
+      "id": "slide-10",
+      "order": 9,
+      "title": "La Scacchiera dei Maghi",
+      "subtitle": "Stanza 10 · Ricerca della 2ª Cifra Segreta",
+      "subject": "Compresenza",
+      "slideType": "challenge",
+      "backgroundUrl": "/assets/aistudio/Gemini_Generated_Image_7ul0n57ul0n57ul0__3__49e76fdf.jpeg",
+      "narrative": "Un’enorme scacchiera di pietra vi sbarra il cammino. Qui Ron Weasley guida la squadra con strategia e coraggio. Sulla scacchiera vi attende un enigma che unisce il terzetto dei protagonisti dei libri e il calcolo algoritmico per sbloccare la SECONDA CIFRA del lucchetto!",
+      "hotspots": [
+        {
+          "id": "hs-10-1",
+          "label": "Il Cavallo di Pietra",
+          "x": 13,
+          "y": 81,
+          "icon": "wand",
+          "hoverHint": "È il pezzo scelto da Ron Weasley nella partita finale!",
+          "clickContent": "Nella partita di scacchi giganti, Ron sceglie il Cavallo, Hermione l’Alfiere e Harry la Torre. Quanti amici giocano insieme sulla scacchiera? Clicca per l’enigma!",
+          "opensChallenge": true
+        },
+        {
+          "id": "hs-10-2",
+          "label": "Libro Aperto e Bacchetta",
+          "x": 87,
+          "y": 81,
+          "icon": "book",
+          "hoverHint": "Indizio per la 2ª Cifra: conta i membri del \"Golden Trio\".",
+          "clickContent": "Nei libri della saga Harry, Ron e Hermione formano un gruppo inseparabile: tre amici che uniscono coraggio, strategia e conoscenza.",
+          "opensChallenge": false
+        },
+        {
+          "id": "hs-10-3",
+          "label": "Pedone Luminoso Blu",
+          "x": 55,
+          "y": 80,
+          "icon": "cpu",
+          "hoverHint": "Gli scacchi sono il modello classico dell’Intelligenza Artificiale e degli algoritmi!",
+          "clickContent": "Ogni mossa di scacchi valuta mosse future: un albero decisionale dove ogni scelta cambia il percorso, proprio come nei videogiochi che si programmano a scuola!",
+          "opensChallenge": false
+        }
+      ],
+      "question": {
+        "format": "riddle",
+        "prompt": "Seconda Chiave Numerica: «Sulla Scacchiera dei Maghi scendono in campo esattamente tanti amici quanti sono i protagonisti del celebre terzetto di Grifondoro (Harry, Ron e Hermione), pari anche al numero di teste di Fuffi e al numero di Doni della Morte». Qual è questa cifra?",
+        "extraHint": "Conta: Harry (1), Ron (2), Hermione (...). Scrivi la cifra!",
+        "options": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "correctOptionIndex": 0,
+        "acceptedAnswers": "3, tre",
+        "explanation": "Esatto! Il numero è 3: il terzetto formato da Harry, Ron e Hermione, proprio come le 3 teste di Fuffi e i 3 Doni della Morte. Avete conquistato la 2ª CIFRA del lucchetto finale!",
+        "rewardDigitSlot": 2
+      }
+    },
+    {
+      "id": "slide-9",
+      "order": 10,
+      "title": "La Stanza delle Chiavi Alate",
+      "subtitle": "Stanza 9 · Ricerca e Algoritmi di Selezione",
+      "subject": "Informatica",
+      "slideType": "challenge",
+      "backgroundUrl": "/assets/aistudio/Gemini_Generated_Image_7ul0n57ul0n57ul0__2__a752ea04.jpeg",
+      "narrative": "Centinaia di chiavi con ali scintillanti sfrecciano sopra la vostra testa davanti a una pesante porta di legno chiusa a chiave. Una sola chiave apre la serratura: dovete individuarla applicando un filtro di ricerca preciso sui dati a disposizione!",
+      "hotspots": [
+        {
+          "id": "hs-9-1",
+          "label": "Porta con Serratura Runica",
+          "x": 50,
+          "y": 55,
+          "icon": "lock",
+          "hoverHint": "La serratura è d’argento antico, proprio come la chiave da cercare.",
+          "clickContent": "Nel primo libro la chiave giusta è grande, d’argento antico e ha un’ala spezzata (perché era già stata presa in passato!). Clicca qui per iniziare la ricerca.",
+          "opensChallenge": true
+        },
+        {
+          "id": "hs-9-2",
+          "label": "Chiave Alata in Primo Piano",
+          "x": 14,
+          "y": 77,
+          "icon": "key",
+          "hoverHint": "Controlla il materiale e lo stato delle ali: criterio di filtro!",
+          "clickContent": "In informatica, quando cerchiamo un elemento in un archivio enorme (come Google o un database), usiamo filtri combinati: Materiale = Argento AND Ala = Spezzata.",
+          "opensChallenge": false
+        },
+        {
+          "id": "hs-9-3",
+          "label": "Specchio sulla Parete Destra",
+          "x": 87,
+          "y": 54,
+          "icon": "search",
+          "hoverHint": "Attenzione alle parole chiave: \"argento\" e \"ala storta/rotta\".",
+          "clickContent": "Leggere bene i dettagli descrittivi di un testo equivale a scrivere i parametri giusti di una query di ricerca!",
+          "opensChallenge": false
+        }
+      ],
+      "question": {
+        "format": "multiple_choice",
+        "prompt": "Immagina di filtrare il database delle 500 chiavi alate nella stanza. Quale coppia di attributi identifica univocamente la chiave che apre la porta?",
+        "extraHint": "Nel romanzo, Harry la nota in volo perché è diversa dalle altre chiavi lucide e intatte.",
+        "options": [
+          "Materiale: Oro · Stato ali: Intatte e velocissime",
+          "Materiale: Argento antico · Stato ali: Un’ala piegata/rotta",
+          "Materiale: Bronzo · Stato ali: Ali di farfalla rossa",
+          "Materiale: Cristallo · Stato ali: Senza ali"
+        ],
+        "correctOptionIndex": 1,
+        "acceptedAnswers": "",
+        "explanation": "Perfetto! Applicando il filtro \"Materiale = Argento antico AND Ala = Piegata/Rotta\", la ricerca restituisce esattamente la chiave giusta tra centinaia di distrattori!",
+        "rewardDigitSlot": null
+      }
+    },
+    {
+      "id": "slide-11",
+      "order": 11,
+      "title": "L’Indovinello delle Pozioni di Piton",
+      "subtitle": "Stanza 11 · Ricerca della 3ª Cifra Segreta",
+      "subject": "Compresenza",
+      "slideType": "challenge",
+      "backgroundUrl": "/assets/aistudio/Gemini_Generated_Image_1mda5k1mda5k1mda_941e6ccd.jpeg",
+      "narrative": "Fiamme viola vi bloccano la ritirata e fiamme nere sbarrano la porta davanti a voi. Sul tavolo riposano 7 boccette e una pergamena: è il celebre enigma logico di Severus Piton! Hermione spiegò che \"molti grandissimi maghi non hanno un briciolo di logica\": usatela voi per trovare la TERZA CIFRA!",
+      "hotspots": [
+        {
+          "id": "hs-11-1",
+          "label": "La Pergamena di Piton",
+          "x": 56,
+          "y": 83,
+          "icon": "scroll",
+          "hoverHint": "Leggi gli indizi logici con attenzione: c’è la posizione della pozione giusta!",
+          "clickContent": "Indizio della pergamena: la boccetta più piccola fa attraversare le fiamme nere. Osserva bene le 7 bottiglie sul tavolo: in che posizione si trova partendo da sinistra? Clicca per rispondere!",
+          "opensChallenge": true
+        },
+        {
+          "id": "hs-11-2",
+          "label": "La Boccetta Blu Piccola (n. 3)",
+          "x": 44,
+          "y": 56,
+          "icon": "flask",
+          "hoverHint": "Guarda la sequenza da sinistra: 1 (grigia), 2 (rossa), 3 (blu)...",
+          "clickContent": "Attenzione! La boccetta blu al n. 3 è davvero la più piccola... oppure osserva bene la domanda: quante Case ha Hogwarts? Leggi il testo della prova prima di scegliere!",
+          "opensChallenge": false
+        },
+        {
+          "id": "hs-11-3",
+          "label": "Barriera di Fiamme Nere",
+          "x": 74,
+          "y": 41,
+          "icon": "sparkles",
+          "hoverHint": "Oltre queste fiamme nere c’è l’ultima sala: lo Specchio delle Brame!",
+          "clickContent": "In questo enigma si fondono analisi logica del testo (Italiano) e ragionamento deduttivo (Informatica): la base del problem solving!",
+          "opensChallenge": false
+        }
+      ],
+      "question": {
+        "format": "riddle",
+        "prompt": "Terza Chiave Numerica: «Sette bottiglie sono in fila sul tavolo. Per superare le fiamme nere devi trovare la cifra nascosta da questo calcolo logico sui libri di Harry Potter:\n• Prendi il numero totale delle boccette (7)\n• Sottrai il numero di pozioni che NON sono veleno né vino d’ortica (cioè 2: una fa avanzare e una fa tornare indietro)\n• Al risultato (5), sottrai il numero di persone necessarie per attraversare le fiamme nere (nel libro passa solo Harry: 1)\nQuale cifra ottieni alla fine?»",
+        "extraHint": "Segui i passaggi passo per passo: 7 − 2 = 5. Poi 5 − 1 = ...?",
+        "options": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "correctOptionIndex": 0,
+        "acceptedAnswers": "4, quattro",
+        "explanation": "Bravissimi! 7 − 2 = 5, poi 5 − 1 = 4! Avete appena trovato la 3ª e ultima CIFRA del lucchetto! Le fiamme nere si aprono davanti a voi!",
+        "rewardDigitSlot": 3
+      }
+    },
+    {
+      "id": "slide-12",
+      "order": 12,
+      "title": "Lo Specchio delle Brame e lo Scrigno Finale",
+      "subtitle": "Stanza Finale · Combinazione a 3 Cifre",
+      "subject": "Finale",
+      "slideType": "padlock",
+      "backgroundUrl": "/assets/aistudio/Gemini_Generated_Image_hjc6dphjc6dphjc6_21300a0c.jpeg",
+      "narrative": "Siete giunti nell’ultima camera segreta! Davanti allo Specchio delle Brame riposa il forziere chiuso dal lucchetto a 3 cifre. Inserite i tre numeri raccolti durante la vostra avventura tra Italiano e Informatica per aprire lo Scrigno d’Oro dell’ITET De Viti De Marco!",
+      "hotspots": [
+        {
+          "id": "hs-12-1",
+          "label": "Lo Scrigno con il Lucchetto",
+          "x": 72,
+          "y": 72,
+          "icon": "lock",
+          "hoverHint": "Clicca sullo Scrigno per inserire la combinazione di 3 cifre!",
+          "clickContent": "Inserite nell’ordine la 1ª cifra (Biblioteca), la 2ª cifra (Scacchiera) e la 3ª cifra (Pozioni) per sbloccare il tesoro finale.",
+          "opensChallenge": true
+        },
+        {
+          "id": "hs-12-2",
+          "label": "Lo Specchio delle Brame",
+          "x": 51,
+          "y": 31,
+          "icon": "sparkles",
+          "hoverHint": "L’iscrizione incisa in alto si legge al contrario: \"Erised...\"",
+          "clickContent": "Curiosità linguistica: leggendo al contrario \"ERISED STRA EHRU OYT UBE CAF RU OYT ON WOHS I\", si legge in inglese \"I show not your face but your heart’s desire\" (Non mostro il tuo volto ma il desiderio del tuo cuore)!",
+          "opensChallenge": false
+        },
+        {
+          "id": "hs-12-3",
+          "label": "Iscrizioni Runiche sulla Parete",
+          "x": 18,
+          "y": 52,
+          "icon": "scroll",
+          "hoverHint": "Hai dimenticato una cifra? Controlla il Taccuino in alto o torna alle stanze 6, 10 e 11!",
+          "clickContent": "Ogni cifra sbloccata nelle stanze precedenti resta salvata automaticamente nel vostro Taccuino delle Cifre.",
+          "opensChallenge": false
+        }
+      ]
+    },
+    {
+      "id": "slide-13",
+      "order": 13,
+      "title": "Le Porte dell’ITET De Viti De Marco",
+      "subtitle": "Congedo Finale · Orientamento in Ingresso",
+      "subject": "Finale",
+      "slideType": "farewell",
+      "backgroundUrl": "/assets/aistudio/DeVitiDeMarco_7c12c578.jpeg",
+      "narrative": "Avete aperto lo Scrigno d’Oro e completato la sfida! Prima di varcare il cancello di uscita, cliccate sull’insegna dell’ITET De Viti De Marco per leggere il messaggio di saluto finale della nostra scuola.",
+      "hotspots": [
+        {
+          "id": "hs-13-1",
+          "label": "Insegna dell’ITET De Viti De Marco",
+          "x": 14,
+          "y": 26,
+          "icon": "sparkles",
+          "hoverHint": "Clicca sull’insegna della scuola per aprire il messaggio finale di congedo!",
+          "clickContent": "Grazie per aver varcato le porte della nostra scuola e aver affrontato questo viaggio d'Orientamento con curiosità e coraggio: oggi avete dimostrato che il vero incantesimo nasce quando la logica e il codice dell'Informatica incontrano la forza narrativa e la magia delle parole dell'Italiano — ora la vostra bacchetta è pronta, buon cammino!",
+          "opensChallenge": false
+        },
+        {
+          "id": "hs-13-2",
+          "label": "Studenti nel Cortile di Hogwarts",
+          "x": 94,
+          "y": 74,
+          "icon": "book",
+          "hoverHint": "Un ultimo sguardo ai laboratori e alle aule che vi aspettano.",
+          "clickContent": "Ricordate di scaricare e conservare il vostro Diploma PDF dallo Scrigno Finale della stanza 12 come ricordo di questa giornata di Orientamento all’ITET De Viti De Marco!",
+          "opensChallenge": false
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-09T13:24:16.999Z"
+}
